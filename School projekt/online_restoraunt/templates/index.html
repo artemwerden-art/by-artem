@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block title %}NIGHT CITY BITES 2077 - Welcome{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-section {
+        text-align: center;
+        padding: 4rem 0;
+        position: relative;
+    }
+    
+    .hero-title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 4rem;
+        font-weight: 900;
+        background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink), var(--neon-yellow));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1rem;
+        animation: titleGlitch 3s infinite;
+    }
+    
+    @keyframes titleGlitch {
+        0%, 90%, 100% { transform: translate(0); }
+        92% { transform: translate(-2px, 1px); }
+        94% { transform: translate(2px, -1px); }
+        96% { transform: translate(-1px, -1px); }
+        98% { transform: translate(1px, 1px); }
+    }
+    
+    .hero-subtitle {
+        font-size: 1.5rem;
+        color: var(--neon-cyan);
+        text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        letter-spacing: 5px;
+        margin-bottom: 3rem;
+    }
+    
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+    }
+    
+    .feature-card {
+        background: var(--card-bg);
+        border: 2px solid var(--neon-cyan);
+        padding: 2rem;
+        text-align: center;
+        position: relative;
+        transition: all 0.3s;
+    }
+    
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        border: 2px solid transparent;
+        animation: borderGlow 2s infinite;
+    }
+    
+    @keyframes borderGlow {
+        0%, 100% { border-color: var(--neon-cyan); box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); }
+        50% { border-color: var(--neon-pink); box-shadow: 0 0 20px rgba(255, 0, 255, 0.3); }
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 40px rgba(0, 255, 255, 0.3);
+    }
+    
+    .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        filter: drop-shadow(0 0 10px var(--neon-cyan));
+    }
+    
+    .feature-title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.5rem;
+        color: var(--neon-cyan);
+        margin-bottom: 1rem;
+    }
+    
+    .feature-description {
+        color: var(--text-secondary);
+        line-height: 1.6;
+    }
+    
+    .cta-section {
+        text-align: center;
+        padding: 4rem 0;
+        background: linear-gradient(45deg, rgba(0, 255, 255, 0.05), rgba(255, 0, 255, 0.05));
+        margin: 3rem -2rem;
+        border-top: 2px solid var(--neon-cyan);
+        border-bottom: 2px solid var(--neon-pink);
+    }
+    
+    .neon-numbers {
+        display: flex;
+        justify-content: center;
+        gap: 4rem;
+        margin: 2rem 0;
+        flex-wrap: wrap;
+    }
+    
+    .neon-number {
+        text-align: center;
+    }
+    
+    .number-value {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 3rem;
+        font-weight: 900;
+        color: var(--neon-cyan);
+        text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    }
+    
+    .number-label {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <h1 class="hero-title">NIGHT CITY BITES</h1>
+    <p class="hero-subtitle">◆ 2077 ◆</p>
+    <p style="font-size: 1.2rem; color: var(--text-secondary); max-width: 800px; margin: 0 auto;">
+        Welcome to the future of dining. Experience synthetic flavors and neon dreams in the heart of Night City.
+    </p>
+    
+    <div style="margin-top: 2rem;">
+        <a href="{{ url_for('menu') }}" class="cyber-btn">EXPLORE MENU</a>
+        {% if session.user_id %}
+        <a href="{{ url_for('create_order') }}" class="cyber-btn" style="margin-left: 1rem; border-color: var(--neon-pink); color: var(--neon-pink);">
+            ORDER NOW
+        </a>
+        {% else %}
+        <a href="{{ url_for('register') }}" class="cyber-btn" style="margin-left: 1rem; border-color: var(--neon-pink); color: var(--neon-pink);">
+            JOIN NOW
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="neon-numbers">
+    <div class="neon-number">
+        <div class="number-value">24/7</div>
+        <div class="number-label">Open Hours</div>
+    </div>
+    <div class="neon-number">
+        <div class="number-value">50+</div>
+        <div class="number-label">Menu Items</div>
+    </div>
+    <div class="neon-number">
+        <div class="number-value">4.9</div>
+        <div class="number-label">User Rating</div>
+    </div>
+</div>
+
+<div class="features-grid">
+    <div class="feature-card">
+        <div class="feature-icon">🍜</div>
+        <h3 class="feature-title">SYNTHETIC CUISINE</h3>
+        <p class="feature-description">
+            Cutting-edge synthetic ingredients crafted to perfection. Taste the future with every bite.
+        </p>
+    </div>
+    
+    <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3 class="feature-title">NEURAL DELIVERY</h3>
+        <p class="feature-description">
+            Direct neural interface ordering. Place your order with a thought in milliseconds.
+        </p>
+    </div>
+    
+    <div class="feature-card">
+        <div class="feature-icon">🌃</div>
+        <h3 class="feature-title">CYBER AMBIANCE</h3>
+        <p class="feature-description">
+            Immerse yourself in our neon-lit dining space with holographic entertainment.
+        </p>
+    </div>
+</div>
+
+<div class="cta-section">
+    <h2 style="font-family: 'Orbitron', sans-serif; font-size: 2rem; color: var(--neon-cyan); margin-bottom: 1rem;">
+        READY TO DINE IN 2077?
+    </h2>
+    <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+        Join the Night City network and experience dining beyond your imagination.
+    </p>
+    {% if not session.user_id %}
+    <a href="{{ url_for('register') }}" class="cyber-btn" style="border-color: var(--neon-yellow); color: var(--neon-yellow);">
+        JOIN THE NETWORK
+    </a>
+    {% else %}
+    <a href="{{ url_for('reservation') }}" class="cyber-btn" style="border-color: var(--neon-yellow); color: var(--neon-yellow);">
+        RESERVE NOW
+    </a>
+    {% endif %}
+</div>
+{% endblock %}

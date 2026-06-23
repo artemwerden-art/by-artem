@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+
+{% block title %}ORDER #{{ order[0] }} | Night City Bites{% endblock %}
+
+{% block extra_css %}
+<style>
+    .order-detail-container {
+        max-width: 800px;
+        margin: 3rem auto;
+    }
+    
+    .order-detail-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    
+    .order-detail-header h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.5rem;
+        color: var(--neon-cyan);
+        text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    }
+    
+    .order-detail-card {
+        background: var(--card-bg);
+        border: 2px solid var(--neon-cyan);
+        padding: 3rem;
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .order-detail-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+        animation: shimmer 2s infinite;
+    }
+    
+    @keyframes shimmer {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 1; }
+    }
+    
+    .status-badge {
+        display: inline-block;
+        padding: 0.5rem 2rem;
+        border: 2px solid;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        margin-bottom: 2rem;
+    }
+    
+    .status-processing {
+        color: var(--neon-yellow);
+        border-color: var(--neon-yellow);
+        text-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
+        animation: pulse 1.5s infinite;
+    }
+    
+    .status-completed {
+        color: #00ff00;
+        border-color: #00ff00;
+        text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+    }
+    
+    .status-cancelled {
+        color: #ff0000;
+        border-color: #ff0000;
+        text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    }
+    
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.6; }
+    }
+    
+    .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin: 2rem 0;
+    }
+    
+    .info-item {
+        padding: 1.5rem;
+        background: rgba(0, 255, 255, 0.05);
+        border: 1px solid rgba(0, 255, 255, 0.2);
+    }
+    
+    .info-label {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.7rem;
+        color: var(--neon-cyan);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 0.5rem;
+    }
+    
+    .info-value {
+        font-size: 1.3rem;
+        color: var(--text-primary);
+    }
+    
+    .info-value.price {
+        color: var(--neon-yellow);
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 700;
+        font-size: 1.8rem;
+        text-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
+    }
+    
+    .progress-bar {
+        width: 100%;
+        height: 4px;
+        background: rgba(0, 255, 255, 0.2);
+        margin: 2rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: var(--neon-cyan);
+        box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        transition: width 0.5s ease;
+    }
+    
+    .progress-fill.completed {
+        width: 100%;
+    }
+    
+    .progress-fill.cancelled {
+        width: 20%;
+    }
+    
+    .progress-fill.processing {
+        width: 60%;
+        animation: progressPulse 2s infinite;
+    }
+    
+    @keyframes progressPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+    }
+    
+    .instructions-box {
+        background: rgba(255, 0, 255, 0.05);
+        border: 1px solid var(--neon-pink);
+        padding: 1.5rem;
+        margin-top: 2rem;
+    }
+    
+    .instructions-box h3 {
+        font-family: 'Orbitron', sans-serif;
+        color: var(--neon-pink);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 0.5rem;
+    }
+    
+    .instructions-box p {
+        color: var(--text-secondary);
+        line-height: 1.6;
+    }
+    
+    .back-btn {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 0.8rem 2rem;
+        border: 1px solid var(--neon-cyan);
+        color: var(--neon-cyan);
+        text-decoration: none;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.9rem;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+    
+    .back-btn:hover {
+        background: rgba(0, 255, 255, 0.1);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="order-detail-container">
+    <div class="order-detail-header">
+        <h1>ORDER #{{ order[0] }}</h1>
+        <p style="color: var(--text-secondary); letter-spacing: 3px; margin-top: 0.5rem;">◆ DETAILED REPORT ◆</p>
+    </div>
+    
+    <div class="order-detail-card">
+        <div style="text-align: center;">
+            <span class="status-badge status-{{ order[5] }}">{{ order[5] }}</span>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill {{ order[5] }}"></div>
+        </div>
+        
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Item Ordered</div>
+                <div class="info-value">{{ order[7] }}</div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-label">Quantity</div>
+                <div class="info-value">{{ order[3] }}x</div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-label">Total Price</div>
+                <div class="info-value price">€{{ "%.2f"|format(order[4]|float) }}</div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-label">Order Date</div>
+                <div class="info-value">{{ order[6] if order[6] else 'N/A' }}</div>
+            </div>
+        </div>
+        
+        {% if order[5] == 'processing' %}
+        <div style="text-align: center; margin: 2rem 0;">
+            <p style="color: var(--neon-yellow); animation: pulse 2s infinite;">
+                ⚡ PROCESSING YOUR ORDER...
+            </p>
+        </div>
+        {% elif order[5] == 'completed' %}
+        <div style="text-align: center; margin: 2rem 0;">
+            <p style="color: #00ff00;">
+                ✅ ORDER COMPLETED SUCCESSFULLY
+            </p>
+        </div>
+        {% elif order[5] == 'cancelled' %}
+        <div style="text-align: center; margin: 2rem 0;">
+            <p style="color: #ff0000;">
+                ❌ ORDER CANCELLED
+            </p>
+        </div>
+        {% endif %}
+        
+        <div class="instructions-box">
+            <h3>Special Instructions:</h3>
+            <p>{{ order[6] if order[6] else 'No special instructions provided.' }}</p>
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="{{ url_for('my_orders') }}" class="back-btn">← BACK TO ORDERS</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

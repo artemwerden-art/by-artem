@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block title %}RESERVE TABLE | Night City Bites{% endblock %}
+
+{% block extra_css %}
+<style>
+    .reservation-container {
+        max-width: 700px;
+        margin: 3rem auto;
+    }
+    
+    .reservation-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    
+    .reservation-header h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.5rem;
+        color: var(--neon-pink);
+        text-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+    }
+    
+    .reservation-form {
+        background: var(--card-bg);
+        border: 2px solid var(--neon-pink);
+        padding: 3rem;
+        box-shadow: 0 0 30px rgba(255, 0, 255, 0.2);
+        position: relative;
+    }
+    
+    .reservation-form::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, transparent, rgba(255, 0, 255, 0.03), transparent);
+        pointer-events: none;
+    }
+    
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+        display: block;
+        font-family: 'Orbitron', sans-serif;
+        color: var(--neon-pink);
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+    }
+    
+    .cyber-input,
+    .cyber-select,
+    .cyber-textarea {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        background: rgba(0, 0, 0, 0.5);
+        border: 2px solid rgba(255, 0, 255, 0.3);
+        color: var(--text-primary);
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 1.1rem;
+        transition: all 0.3s;
+        outline: none;
+    }
+    
+    .cyber-input:focus,
+    .cyber-select:focus,
+    .cyber-textarea:focus {
+        border-color: var(--neon-pink);
+        box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+        background: rgba(255, 0, 255, 0.05);
+    }
+    
+    .cyber-textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+    
+    .submit-btn {
+        width: 100%;
+        padding: 1.2rem;
+        background: transparent;
+        border: 2px solid var(--neon-pink);
+        color: var(--neon-pink);
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 1rem;
+    }
+    
+    .submit-btn:hover {
+        background: rgba(255, 0, 255, 0.1);
+        box-shadow: 0 0 40px rgba(255, 0, 255, 0.4);
+        transform: translateY(-2px);
+    }
+    
+    .info-note {
+        background: rgba(255, 0, 255, 0.05);
+        border: 1px solid rgba(255, 0, 255, 0.3);
+        padding: 1rem;
+        margin-top: 2rem;
+        text-align: center;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+    
+    .holographic-effect {
+        position: relative;
+    }
+    
+    .holographic-effect::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(0deg, 
+            transparent 0%, 
+            rgba(255, 0, 255, 0.1) 50%, 
+            transparent 100%);
+        pointer-events: none;
+        animation: holoScan 3s infinite;
+    }
+    
+    @keyframes holoScan {
+        0%, 100% { transform: translateY(-100%); }
+        50% { transform: translateY(100%); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="reservation-container">
+    <div class="reservation-header">
+        <h1>RESERVE TABLE</h1>
+        <p style="color: var(--text-secondary); letter-spacing: 3px; margin-top: 0.5rem;">◆ HOLOGRAPHIC BOOKING SYSTEM ◆</p>
+    </div>
+    
+    <form method="POST" class="reservation-form holographic-effect">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="date">DATE:</label>
+                <input type="date" id="date" name="date" class="cyber-input" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="time">TIME:</label>
+                <select id="time" name="time" class="cyber-select" required>
+                    <option value="">Select time slot</option>
+                    <option value="18:00">18:00 - Sundown</option>
+                    <option value="19:00">19:00 - Neon Glow</option>
+                    <option value="20:00">20:00 - Data Stream</option>
+                    <option value="21:00">21:00 - Midnight Protocol</option>
+                    <option value="22:00">22:00 - Late Night Sync</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="guests">NUMBER OF GUESTS:</label>
+            <select id="guests" name="guests" class="cyber-select" required>
+                <option value="">Select guests</option>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6+ Guests (VIP)</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="special_requests">SPECIAL REQUESTS:</label>
+            <textarea id="special_requests" name="special_requests" class="cyber-textarea" placeholder="Allergies, preferences, special occasions..."></textarea>
+        </div>
+        
+        <button type="submit" class="submit-btn">CONFIRM RESERVATION</button>
+        
+        <div class="info-note">
+            ⚡ Reservations are confirmed instantly via neural network
+        </div>
+    </form>
+</div>
+{% endblock %}

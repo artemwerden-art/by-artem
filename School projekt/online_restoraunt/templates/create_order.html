@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}CREATE ORDER | Night City Bites{% endblock %}
+
+{% block extra_css %}
+<style>
+    .order-container {
+        max-width: 800px;
+        margin: 3rem auto;
+    }
+    
+    .order-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    
+    .order-header h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.5rem;
+        color: var(--neon-cyan);
+        text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    }
+    
+    .order-form {
+        background: var(--card-bg);
+        border: 2px solid var(--neon-cyan);
+        padding: 3rem;
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+    }
+    
+    .form-group {
+        margin-bottom: 2rem;
+    }
+    
+    .form-group label {
+        display: block;
+        font-family: 'Orbitron', sans-serif;
+        color: var(--neon-cyan);
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+    }
+    
+    .cyber-select,
+    .cyber-input,
+    .cyber-textarea {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        background: rgba(0, 0, 0, 0.5);
+        border: 2px solid rgba(0, 255, 255, 0.3);
+        color: var(--text-primary);
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 1.1rem;
+        transition: all 0.3s;
+        outline: none;
+    }
+    
+    .cyber-select:focus,
+    .cyber-input:focus,
+    .cyber-textarea:focus {
+        border-color: var(--neon-cyan);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    }
+    
+    .cyber-textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+    
+    .selected-item-info {
+        background: rgba(0, 255, 255, 0.1);
+        border: 1px solid var(--neon-cyan);
+        padding: 1.5rem;
+        margin: 1rem 0;
+        display: none;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .selected-item-name {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.2rem;
+        color: var(--neon-cyan);
+    }
+    
+    .selected-item-price {
+        font-size: 1.5rem;
+        color: var(--neon-yellow);
+        font-weight: 700;
+    }
+    
+    .order-summary {
+        background: rgba(255, 255, 0, 0.1);
+        border: 1px solid var(--neon-yellow);
+        padding: 1.5rem;
+        margin-top: 2rem;
+        text-align: right;
+        display: none;
+    }
+    
+    .total-price {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2rem;
+        color: var(--neon-yellow);
+        text-shadow: 0 0 20px rgba(255, 255, 0, 0.5);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="order-container">
+    <div class="order-header">
+        <h1>PLACE ORDER</h1>
+        <p style="color: var(--text-secondary); letter-spacing: 3px; margin-top: 0.5rem;">◆ NEURAL ORDER INTERFACE ◆</p>
+    </div>
+    
+    <form method="POST" class="order-form">
+        <div class="form-group">
+            <label for="item_id">SELECT ITEM:</label>
+            <select id="item_id" name="item_id" class="cyber-select" required onchange="updateItemInfo()">
+                <option value="">-- Choose from menu --</option>
+                {% for item in menu_items %}
+                <option value="{{ item[0] }}" data-price="{{ item[2] }}" data-name="{{ item[1] }}">
+                    {{ item[1] }} - €{{ "%.2f"|format(item[2]|float) }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div id="selectedItemInfo" class="selected-item-info">
+            <span class="selected-item-name" id="selectedName"></span>
+            <span class="selected-item-price" id="selectedPrice"></span>
+        </div>
+        
+        <div class="form-group">
+            <label for="quantity">QUANTITY:</label>
+            <input type="number" id="quantity" name="quantity" class="cyber-input" min="1" value="1" required onchange="updateTotal()">
+        </div>
+        
+        <div class="form-group">
+            <label for="special_instructions">SPECIAL INSTRUCTIONS:</label>
+            <textarea id="special_instructions" name="special_instructions" class="cyber-textarea" placeholder="Any modifications to your order..."></textarea>
+        </div>
+        
+        <div id="orderSummary" class="order-summary">
+            <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">TOTAL:</p>
+            <span class="total-price" id="totalPrice">€0.00</span>
+        </div>
+        
+        <button type="submit" class="cyber-btn" style="width: 100%; margin-top: 2rem; font-size: 1.2rem;">
+            CONFIRM ORDER
+        </button>
+    </form>
+</div>
+
+<script>
+function updateItemInfo() {
+    const select = document.getElementById('item_id');
+    const selectedOption = select.options[select.selectedIndex];
+    const infoDiv = document.getElementById('selectedItemInfo');
+    
+    if (select.value) {
+        document.getElementById('selectedName').textContent = selectedOption.dataset.name;
+        document.getElementById('selectedPrice').textContent = '€' + parseFloat(selectedOption.dataset.price).toFixed(2);
+        infoDiv.style.display = 'flex';
+        updateTotal();
+    } else {
+        infoDiv.style.display = 'none';
+        document.getElementById('orderSummary').style.display = 'none';
+    }
+}
+
+function updateTotal() {
+    const select = document.getElementById('item_id');
+    const quantity = document.getElementById('quantity').value;
+    const summaryDiv = document.getElementById('orderSummary');
+    
+    if (select.value && quantity > 0) {
+        const price = parseFloat(select.options[select.selectedIndex].dataset.price);
+        const total = price * parseInt(quantity);
+        document.getElementById('totalPrice').textContent = '€' + total.toFixed(2);
+        summaryDiv.style.display = 'block';
+    }
+}
+</script>
+{% endblock %}

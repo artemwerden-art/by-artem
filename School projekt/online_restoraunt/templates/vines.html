@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}WINE DATABASE | Night City Bites{% endblock %}
+
+{% block extra_css %}
+<style>
+    .vines-header {
+        text-align: center;
+        padding: 3rem 0;
+    }
+    
+    .vines-header h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 3rem;
+        color: var(--neon-purple);
+        text-shadow: 0 0 30px rgba(184, 41, 255, 0.5);
+    }
+    
+    .vines-subtitle {
+        color: var(--neon-pink);
+        font-size: 1.2rem;
+        letter-spacing: 3px;
+        margin-top: 0.5rem;
+    }
+    
+    .vines-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+        margin: 2rem 0;
+    }
+    
+    .wine-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(184, 41, 255, 0.5);
+        padding: 2rem;
+        position: relative;
+        transition: all 0.3s;
+        overflow: hidden;
+    }
+    
+    .wine-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(184, 41, 255, 0.1) 0%, transparent 50%);
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+    
+    .wine-card:hover::before {
+        opacity: 1;
+    }
+    
+    .wine-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 40px rgba(184, 41, 255, 0.3);
+        border-color: var(--neon-purple);
+    }
+    
+    .wine-icon {
+        font-size: 3rem;
+        text-align: center;
+        margin-bottom: 1rem;
+        filter: drop-shadow(0 0 10px rgba(184, 41, 255, 0.5));
+    }
+    
+    .wine-name {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.3rem;
+        color: var(--neon-purple);
+        text-align: center;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 0 10px rgba(184, 41, 255, 0.3);
+    }
+    
+    .wine-year {
+        text-align: center;
+        color: var(--neon-pink);
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        margin-bottom: 1rem;
+    }
+    
+    .wine-country {
+        text-align: center;
+        color: var(--text-secondary);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(184, 41, 255, 0.3);
+    }
+    
+    .wine-description {
+        color: var(--text-secondary);
+        text-align: center;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        font-style: italic;
+    }
+    
+    .wine-price {
+        text-align: center;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: var(--neon-yellow);
+        text-shadow: 0 0 15px rgba(255, 255, 0, 0.5);
+    }
+    
+    .no-wines {
+        text-align: center;
+        padding: 4rem;
+        border: 2px dashed rgba(184, 41, 255, 0.3);
+        color: var(--text-secondary);
+    }
+    
+    .decorative-line {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--neon-purple), transparent);
+        margin: 3rem 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="vines-header">
+    <h1>WINE DATABASE</h1>
+    <p class="vines-subtitle">◆ SYNTHETIC VINTAGE COLLECTION ◆</p>
+</div>
+
+{% if vines %}
+    <div class="vines-grid">
+        {% for wine in vines %}
+        <div class="wine-card">
+            <div class="wine-icon">🍷</div>
+            <h3 class="wine-name">{{ wine[1] }}</h3>
+            <p class="wine-year">{{ wine[4] }}</p>
+            <p class="wine-country">{{ wine[5] }}</p>
+            <p class="wine-description">{{ wine[2] }}</p>
+            <p class="wine-price">€{{ "%.2f"|format(wine[3]|float) }}</p>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="no-wines">
+        <p style="font-size: 1.2rem;">WINE DATABASE EMPTY</p>
+        <p style="margin-top: 1rem;">New synthetic vintages being uploaded...</p>
+    </div>
+{% endif %}
+
+<div class="decorative-line"></div>
+
+<div style="text-align: center; color: var(--text-secondary); padding: 2rem;">
+    <p style="font-size: 1.1rem;">All wines are synthetically crafted using quantum fermentation technology</p>
+    <p style="font-size: 0.8rem; margin-top: 1rem;">Warning: May cause temporary neural enhancement</p>
+</div>
+{% endblock %}

@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+
+{% block title %}EDIT ITEM #{{ item[0] }} | Night City Bites Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+    .admin-container {
+        max-width: 700px;
+        margin: 3rem auto;
+    }
+    
+    .admin-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    
+    .admin-header h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.5rem;
+        color: var(--neon-yellow);
+        text-shadow: 0 0 20px rgba(255, 255, 0, 0.5);
+    }
+    
+    .admin-badge {
+        display: inline-block;
+        padding: 0.3rem 1.5rem;
+        border: 1px solid var(--neon-yellow);
+        color: var(--neon-yellow);
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+        margin-bottom: 1rem;
+    }
+    
+    .admin-form {
+        background: var(--card-bg);
+        border: 2px solid var(--neon-yellow);
+        padding: 3rem;
+        box-shadow: 0 0 30px rgba(255, 255, 0, 0.2);
+    }
+    
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+        display: block;
+        font-family: 'Orbitron', sans-serif;
+        color: var(--neon-yellow);
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+    }
+    
+    .cyber-input,
+    .cyber-select,
+    .cyber-textarea {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        background: rgba(0, 0, 0, 0.5);
+        border: 2px solid rgba(255, 255, 0, 0.3);
+        color: var(--text-primary);
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 1.1rem;
+        transition: all 0.3s;
+        outline: none;
+    }
+    
+    .cyber-input:focus,
+    .cyber-select:focus,
+    .cyber-textarea:focus {
+        border-color: var(--neon-yellow);
+        box-shadow: 0 0 20px rgba(255, 255, 0, 0.3);
+        background: rgba(255, 255, 0, 0.05);
+    }
+    
+    .cyber-textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+    
+    .button-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+    
+    .submit-btn {
+        padding: 1rem;
+        background: transparent;
+        border: 2px solid var(--neon-yellow);
+        color: var(--neon-yellow);
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        text-align: center;
+    }
+    
+    .submit-btn:hover {
+        background: rgba(255, 255, 0, 0.1);
+        box-shadow: 0 0 30px rgba(255, 255, 0, 0.4);
+        transform: translateY(-2px);
+    }
+    
+    .cancel-btn {
+        padding: 1rem;
+        background: transparent;
+        border: 2px solid var(--neon-cyan);
+        color: var(--neon-cyan);
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        text-align: center;
+    }
+    
+    .cancel-btn:hover {
+        background: rgba(0, 255, 255, 0.1);
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+        transform: translateY(-2px);
+    }
+    
+    .current-data {
+        background: rgba(255, 255, 0, 0.05);
+        border: 1px solid rgba(255, 255, 0, 0.3);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .current-data h3 {
+        font-family: 'Orbitron', sans-serif;
+        color: var(--neon-yellow);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 0.5rem;
+    }
+    
+    .current-data p {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+    <div class="admin-header">
+        <span class="admin-badge">ADMIN ACCESS</span>
+        <h1>EDIT ITEM #{{ item[0] }}</h1>
+        <p style="color: var(--text-secondary); letter-spacing: 3px; margin-top: 0.5rem;">◆ DATABASE MODIFICATION ◆</p>
+    </div>
+    
+    <div class="current-data">
+        <h3>Current Data:</h3>
+        <p><strong>Name:</strong> {{ item[1] }}</p>
+        <p><strong>Price:</strong> €{{ "%.2f"|format(item[2]) }}</p>
+        <p><strong>Category:</strong> {{ item[4] }}</p>
+    </div>
+    
+    <form method="POST" class="admin-form">
+        <div class="form-group">
+            <label for="name">ITEM NAME:</label>
+            <input type="text" id="name" name="name" class="cyber-input" value="{{ item[1] }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="category">CATEGORY:</label>
+            <select id="category" name="category" class="cyber-select" required>
+                <option value="burgers" {% if item[4] == 'burgers' %}selected{% endif %}>Burgers</option>
+                <option value="ramen" {% if item[4] == 'ramen' %}selected{% endif %}>Ramen</option>
+                <option value="sushi" {% if item[4] == 'sushi' %}selected{% endif %}>Sushi</option>
+                <option value="noodles" {% if item[4] == 'noodles' %}selected{% endif %}>Noodles</option>
+                <option value="steaks" {% if item[4] == 'steaks' %}selected{% endif %}>Steaks</option>
+                <option value="pizza" {% if item[4] == 'pizza' %}selected{% endif %}>Pizza</option>
+                <option value="drinks" {% if item[4] == 'drinks' %}selected{% endif %}>Drinks</option>
+                <option value="desserts" {% if item[4] == 'desserts' %}selected{% endif %}>Desserts</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="price">PRICE (€):</label>
+            <input type="number" id="price" name="price" class="cyber-input" step="0.01" min="0" value="{{ item[2] }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="description">DESCRIPTION:</label>
+            <textarea id="description" name="description" class="cyber-textarea" required>{{ item[3] }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="image_url">IMAGE URL (optional):</label>
+            <input type="text" id="image_url" name="image_url" class="cyber-input" value="{{ item[5] if item[5] else '' }}" placeholder="https://...">
+        </div>
+        
+        <div class="button-group">
+            <button type="submit" class="submit-btn">UPDATE ITEM</button>
+            <a href="{{ url_for('menu') }}" class="cancel-btn">CANCEL</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

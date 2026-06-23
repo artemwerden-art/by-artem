@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NIGHT CITY BITES 2077{% endblock %}</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-cyan: #00ffff;
+            --neon-pink: #ff00ff;
+            --neon-yellow: #ffff00;
+            --neon-purple: #b829ff;
+            --dark-bg: #0a0a0f;
+            --darker-bg: #050508;
+            --card-bg: rgba(10, 10, 25, 0.9);
+            --grid-color: rgba(0, 255, 255, 0.1);
+            --text-primary: #e0e0ff;
+            --text-secondary: #a0a0cc;
+            --border-glow: rgba(0, 255, 255, 0.5);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px),
+                linear-gradient(0deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: -2;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(0, 255, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 0, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .cyber-nav {
+            background: rgba(5, 5, 10, 0.95);
+            border-bottom: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .cyber-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .cyber-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5));
+        }
+        
+        .cyber-nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .cyber-nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 0.5rem 1rem;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .cyber-nav-links a:hover {
+            color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+        
+        .cyber-nav-links a::before {
+            content: '[ ';
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .cyber-nav-links a::after {
+            content: ' ]';
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .cyber-nav-links a:hover::before,
+        .cyber-nav-links a:hover::after {
+            opacity: 1;
+        }
+        
+        .main-content {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            min-height: calc(100vh - 150px);
+        }
+        
+        .cyber-flash {
+            padding: 1rem 2rem;
+            margin: 1rem 0;
+            border: 1px solid;
+            position: relative;
+            animation: glitchIn 0.5s ease-out;
+        }
+        
+        .cyber-flash.success {
+            background: rgba(0, 255, 0, 0.1);
+            border-color: #00ff00;
+            color: #00ff00;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+        }
+        
+        .cyber-flash.error {
+            background: rgba(255, 0, 0, 0.1);
+            border-color: #ff0000;
+            color: #ff0000;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+        }
+        
+        .cyber-flash.info {
+            background: rgba(0, 255, 255, 0.1);
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+        }
+        
+        @keyframes glitchIn {
+            0% { opacity: 0; transform: translateX(-10px); }
+            20% { opacity: 0.5; transform: translateX(10px); }
+            40% { opacity: 0.7; transform: translateX(-5px); }
+            60% { opacity: 1; transform: translateX(5px); }
+            80% { opacity: 0.9; transform: translateX(-2px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        
+        .cyber-btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .cyber-btn:hover {
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 
+                0 0 20px rgba(0, 255, 255, 0.5),
+                inset 0 0 20px rgba(0, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -100%;
+            width: 100%;
+            height: calc(100% + 4px);
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cyber-btn:hover::before {
+            left: 100%;
+        }
+        
+        .cyber-footer {
+            background: rgba(5, 5, 10, 0.95);
+            border-top: 2px solid var(--neon-cyan);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .cyber-footer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+        
+        .cyber-footer .neon-text {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+        
+        @media (max-width: 768px) {
+            .cyber-nav .container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .cyber-nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .cyber-nav-links a {
+                font-size: 0.9rem;
+                padding: 0.4rem 0.8rem;
+            }
+            
+            .cyber-logo {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="cyber-nav">
+        <div class="container">
+            <a href="{{ url_for('index') }}" class="cyber-logo" style="text-decoration: none;">
+                NIGHT CITY BITES
+            </a>
+            <ul class="cyber-nav-links">
+                <li><a href="{{ url_for('menu') }}">МЕНЮ</a></li>
+                <li><a href="{{ url_for('vines') }}">ВИНА</a></li>
+                {% if session.user_id %}
+                    <li><a href="{{ url_for('create_order') }}">ЗАМОВИТИ</a></li>
+                    <li><a href="{{ url_for('reservation') }}">БРОНЮВАТИ</a></li>
+                    <li><a href="{{ url_for('my_orders') }}">МОЇ ЗАМОВЛЕННЯ</a></li>
+                    {% if session.role == 'admin' %}
+                        <li><a href="{{ url_for('add_position') }}">+ДОДАТИ</a></li>
+                    {% endif %}
+                    <li><a href="{{ url_for('logout') }}">ВИХІД</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('login') }}">ВХІД</a></li>
+                    <li><a href="{{ url_for('register') }}">РЕЄСТРАЦІЯ</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="cyber-flash {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </div>
+    
+    <footer class="cyber-footer">
+        <p>© 2077 <span class="neon-text">NIGHT CITY BITES</span> | Powered by Cyberdyne Systems</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">Neural Interface v2.0.77 | All Rights Reserved</p>
+    </footer>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
